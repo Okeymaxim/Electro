@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Карта пользовательских целей — Электромонтаж Экспо</title>
+<link rel="stylesheet" href="journey.css">
+<script defer src="journey-data.js"></script>
+<script defer src="journey.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true">ϟ</span><span>Электромонтаж Экспо <small>2027</small></span></div>
+    <nav class="project-nav" aria-label="Материалы проекта"><a href="index.html">Бриф проекта</a><a href="journey.html" aria-current="page">Карта целей</a><a href="structure.html">Структура сайта</a><a href="home-preview.html">Прототип главной</a></nav>
+    <div class="files">
+      <button type="button" id="import">Импорт JSON</button>
+      <button type="button" class="primary" id="export">Скачать JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Аудитория выставки</p>
+      <h1>Карта пользовательских целей</h1>
+      <p>Кто приходит на сайт, зачем и какие шаги помогают достичь цели.</p>
+    </div>
+    <div id="totals" class="totals"></div>
+  </header>
+  <details class="basis">
+    <summary>Основа карты и открытые вопросы</summary>
+    <p>Сегменты и мотивы взяты из черновика брифа как рабочие гипотезы. В карте дистрибьютор может выступать и посетителем, и экспонентом: цель зависит от роли в конкретном визите. Откройте карточку цели, чтобы посмотреть сценарии и отредактировать этапы.</p>
+    <p>Для каждой ключевой цели указана одна предполагаемая точка входа на главной или в меню. Названия переходов рабочие. Сценарии показывают, какую информацию пользователь ищет перед решением и по чему узнаёт, что задача выполнена.</p>
+    <p>Для проверки с организатором: состав и приоритет сегментов, условия входа и записи на сессии, сроки публикации программы и каталога, тарифы и порядок подтверждения заявки, правила заезда и пропусков. Условия площадки и состав закрытых ролей описаны в брифе.</p>
+  </details>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Фильтр по аудитории">
+      <button type="button" data-filter="all" aria-pressed="true">Все сегменты</button>
+      <button type="button" data-filter="visitor" aria-pressed="false">Посетители</button>
+      <button type="button" data-filter="exhibitor" aria-pressed="false">Экспоненты</button>
+    </div>
+    <div class="toolbar-end">
+      <p id="save-status" class="status" role="status"></p>
+      <button type="button" id="add-segment" class="primary">+ Сегмент</button>
+    </div>
+  </div>
+  <div id="board"></div>
+  <noscript>Для карты целей и редактирования включите JavaScript.</noscript>
+</main>
+<dialog id="drawer" aria-labelledby="panel-title">
+  <div class="drawer-head">
+    <div>
+      <p id="panel-context" class="eyebrow"></p>
+      <h2 id="panel-title" tabindex="-1"></h2>
+    </div>
+    <button type="button" id="close-drawer" class="close" aria-label="Закрыть панель">×</button>
+  </div>
+  <div id="panel-body" class="drawer-body"></div>
+  <div id="panel-actions" class="drawer-actions"></div>
+</dialog>
+</body>
+</html>

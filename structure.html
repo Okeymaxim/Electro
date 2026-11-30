@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Структура сайта — Электромонтаж Экспо</title>
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="structure.css">
+<script defer src="structure-data.js?v=home-sections"></script>
+<script defer src="structure.js?v=home-sections"></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true">ϟ</span><span>Электромонтаж Экспо <small>2027</small></span></div>
+    <nav class="project-nav" aria-label="Материалы проекта"><a href="index.html">Бриф проекта</a><a href="journey.html">Карта целей</a><a href="structure.html" aria-current="page">Структура сайта</a><a href="home-preview.html">Прототип главной</a></nav>
+    <div class="files">
+      <button type="button" id="import" disabled>Импорт JSON</button>
+      <button type="button" class="primary" id="export" disabled>Скачать JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Архитектура сайта выставки</p>
+      <h1>Структура сайта</h1>
+      <p id="view-description">Откройте страницу, чтобы увидеть порядок секций и задачу каждой из них.</p>
+    </div>
+    <div class="structure-summary">
+      <div id="totals" class="totals"></div>
+      <ul id="page-legend" class="page-legend" aria-label="Легенда типов страниц и секций" role="list"></ul>
+    </div>
+  </header>
+  <div class="toolbar structure-toolbar">
+    <div class="filters" role="group" aria-label="Вид структуры сайта">
+      <button type="button" id="show-structure" aria-pressed="true" aria-controls="site-tree" disabled>Структура</button>
+      <button type="button" id="show-library" aria-pressed="false" aria-controls="section-library" disabled>Библиотека секций</button>
+    </div>
+    <p id="save-status" class="status" role="status">Открываем структуру…</p>
+  </div>
+  <div id="site-tree">
+    <div class="site-tree">
+      <div id="home-node" class="home-node"></div>
+      <div id="branches" class="branches"></div>
+      <div id="staff-pages" class="staff-pages" hidden></div>
+    </div>
+  </div>
+  <div id="library-toolbar" class="library-toolbar" hidden>
+    <label for="library-page-filter">Страница</label>
+    <select id="library-page-filter" aria-controls="section-library">
+      <option value="">Все страницы</option>
+    </select>
+  </div>
+  <section id="section-library" class="section-library" aria-label="Библиотека секций" hidden></section>
+  <noscript>Для просмотра структуры и редактирования включите JavaScript.</noscript>
+</main>
+<dialog id="drawer" aria-labelledby="page-title">
+  <div class="drawer-head">
+    <div>
+      <p id="page-context" class="eyebrow"></p>
+      <h2 id="page-title" tabindex="-1"></h2>
+    </div>
+    <button type="button" id="close-drawer" class="close" aria-label="Закрыть панель">×</button>
+  </div>
+  <div id="page-body" class="drawer-body"></div>
+  <div id="page-actions" class="drawer-actions"></div>
+</dialog>
+</body>
+</html>

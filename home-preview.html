@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c6d8e5">
+<title>Прототип главной — Электро 2027</title>
+<link rel="stylesheet" href="home-preview.css">
+<script defer src="vendor/three-r186.min.js"></script>
+<script defer src="home-scene.js?v=home-sections"></script>
+<script defer src="home-preview.js?v=home-sections"></script>
+</head>
+<body>
+<nav class="project-bar" aria-label="Материалы проекта">
+  <a href="index.html">Бриф проекта</a>
+  <a href="journey.html">Карта целей</a>
+  <a href="structure.html">Структура сайта</a>
+  <a href="home-preview.html" aria-current="page">Прототип главной</a>
+</nav>
+<main>
+  <div class="experience" id="experience">
+    <div class="stage" id="stage">
+      <div class="world">
+        <canvas id="world-canvas" tabindex="-1" role="group" aria-label="Схема бутиков" aria-describedby="plan-keyboard" aria-hidden="true"></canvas>
+      </div>
+      <div class="map-label" id="venue-label" hidden>
+        <div class="pavilion-tag">
+          <strong><i aria-hidden="true"></i> Павильон № 1</strong>
+          <span>ЭКСПО-бульвар, 2</span>
+          <span>27–28 апреля 2027</span>
+          <a class="pavilion-cta" href="#pavilion" data-view="2">Выбрать бутик <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <div class="screen-nav">
+        <a class="wordmark" href="#start" data-view="0" aria-label="Электро 2027 — первый экран">
+          <span class="mark" aria-hidden="true">ϟ</span><span>ЭЛЕКТРО<strong> 2027</strong></span>
+        </a>
+        <div class="screen-nav__links" aria-label="Разделы прототипа">
+          <a href="#start" data-view="0" aria-current="true">О выставке</a>
+          <a href="#visit" data-view="1">Посетителям <span aria-hidden="true">↘</span></a>
+          <a href="#pavilion" data-view="2">Схема павильона</a>
+        </div>
+      </div>
+      <section class="chapter hero" id="start" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <h1 id="hero-title">Международная<br> выставка Электро<br> в Екатеринбурге</h1>
+          <p>Электрооборудование, светотехника и автоматизация зданий — в одном павильоне. Организатор — ООО «ЭЛЕКТРА».</p>
+          <dl class="event">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17"/></svg>
+              <dt>Когда</dt><dd>27–28 апреля 2027</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5.4-7 10.5-7 10.5S5 15.4 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              <dt>Адрес</dt><dd>ЭКСПО-бульвар, 2 · Павильон № 1</dd>
+            </div>
+          </dl>
+        </div>
+        <a class="scroll-link" href="#visit" data-view="1">
+          <span aria-hidden="true">↓</span> Как спланировать визит
+        </a>
+      </section>
+      <section class="chapter visit" id="visit" aria-labelledby="visit-title">
+        <div class="visit-content">
+          <h2 id="visit-title">Приходите за одним<br> контрактом.<br> Уходите с пятью<br> разговорами.</h2>
+          <nav class="visit-bento" aria-label="Разделы выставки">
+            <a class="visit-tile" href="structure.html#page-visitors">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4zM14 7v2m0 2v2m0 2v2"/></svg>
+              <strong>Посетителям</strong><span>Билет, вход и проезд</span>
+            </a>
+            <a class="visit-tile" href="structure.html#page-program">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4m8-4v4M4 10h16m-12 4h3m-3 3h6"/></svg>
+              <strong>Программа</strong><span>Сессии по дням</span>
+            </a>
+            <a class="visit-tile" href="structure.html#page-directory">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+              <strong>Каталог экспонентов</strong><span>Компании и решения</span>
+            </a>
+            <a class="visit-tile" href="structure.html#page-exhibitors">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9h14v9M4 11l2-6h12l2 6M9 5l-.5 6m6.5-6 .5 6M9 20v-5h6v5"/></svg>
+              <strong>Стать экспонентом</strong><span>Условия участия</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+      <section class="chapter floorplan" id="pavilion" aria-labelledby="floorplan-title">
+        <header class="floorplan-heading">
+          <h2 id="floorplan-title">Найдите своё место на выставке</h2>
+          <p id="plan-meta">Павильон № 1 · 146 бутиков по 3 × 3 м</p>
+        </header>
+        <div class="floorplan-tools">
+          <div class="booth-legend" aria-label="Статусы бутиков">
+            <span data-status="free"><b></b> Свободно</span>
+            <span data-status="reserved"><b></b> Забронировано</span>
+            <span data-status="occupied"><b></b> Занято</span>
+            <span data-status="blocked"><b></b> Проходы</span>
+          </div>
+          <p class="booth-demo">Демонстрационная схема и статусы</p>
+        </div>
+        <p id="plan-keyboard" class="visually-hidden">Вход слева, между бутиками № 31 и № 61. Используйте стрелки для выбора бутика и Enter для открытия карточки.</p>
+        <p id="plan-announcement" class="visually-hidden" aria-live="polite"></p>
+        <aside class="booth-panel" id="booth-panel" aria-label="Информация о выбранном бутике" hidden>
+          <button type="button" id="close-booth" aria-label="Закрыть карточку бутика">×</button>
+          <div id="booth-info" class="booth-info" aria-live="polite"></div>
+        </aside>
+      </section>
+      <p id="scene-fallback" class="scene-fallback" hidden>В этом браузере недоступен WebGL.</p>
+    </div>
+  </div>
+  <div class="home-followup">
+    <section class="home-band home-topics" id="topics" aria-labelledby="topics-title">
+      <div class="band-inner">
+        <h2 id="topics-title">Что можно найти<br>на выставке</h2>
+        <div class="topic-grid">
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 7 18h8l-1 11 11-15h-8z"/></svg>
+            <h3>Электрооборудование</h3>
+            <p>Сравнить решения для распределения, защиты и подключения на объекте.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24h8m-6 4h4m-6-7v-2a7 7 0 1 1 8 0v2M16 2v2M5 6l2 2m18 0 2-2M3 15h3m20 0h3"/></svg>
+            <h3>Светотехника</h3>
+            <p>Подобрать освещение под помещение и обсудить требования к проекту.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="2"/><path d="M13 13h6v6h-6zM4 12h4m-4 8h4m16-8h4m-4 8h4M12 4v4m8-4v4m-8 16v4m8-4v4"/></svg>
+            <h3>Автоматизация зданий</h3>
+            <p>Посмотреть, как связать освещение, инженерные системы и диспетчеризацию.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="home-band home-route" id="plan-your-visit" aria-labelledby="route-title">
+      <div class="band-inner">
+        <h2 id="route-title">Соберите свой маршрут<br>по выставке</h2>
+        <div class="route-grid">
+          <a href="structure.html#page-program">
+            <h3>Программа</h3>
+            <p>Выберите сессии по теме и распределите их по дням.</p>
+            <span>К программе <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="structure.html#page-directory">
+            <h3>Каталог экспонентов</h3>
+            <p>Найдите компании по своей задаче и наметьте, с кем встретиться.</p>
+            <span>К экспонентам <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="home-band home-participation" id="participation" aria-labelledby="participation-title">
+      <div class="band-inner">
+        <h2 id="participation-title">Приезжайте за решениями.<br>Привозите свои.</h2>
+        <div class="participation-grid">
+          <article>
+            <h3>Посетителям</h3>
+            <p>Сравните оборудование и обсудите свой проект с поставщиками.</p>
+            <a class="band-button" href="structure.html#page-registration">К регистрации <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <h3>Экспонентам</h3>
+            <p>Покажите оборудование и выберите место для встреч и демонстраций.</p>
+            <a class="band-button" href="#pavilion" data-view="2">Выбрать бутик <span aria-hidden="true">↑</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="home-band home-venue" id="venue" aria-labelledby="venue-title">
+      <div class="band-inner">
+        <div>
+          <h2 id="venue-title">Встретимся<br>в Екатеринбурге</h2>
+          <p>Екатеринбург-Экспо, павильон № 1<br>ЭКСПО-бульвар, 2</p>
+          <a class="band-button" href="structure.html#page-visitors">Проезд и вход <span aria-hidden="true">↗</span></a>
+        </div>
+        <time datetime="2027-04-27">27–28<span>апреля 2027</span></time>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="home-footer">
+  <div class="band-inner">
+    <div>
+      <a class="wordmark" href="#start" data-view="0"><span class="mark" aria-hidden="true">ϟ</span><span>ЭЛЕКТРО<strong> 2027</strong></span></a>
+      <p>Организатор — ООО «ЭЛЕКТРА»</p>
+    </div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="structure.html#page-program">Программа</a>
+      <a href="structure.html#page-directory">Экспоненты</a>
+      <a href="structure.html#page-privacy">Политика обработки данных</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

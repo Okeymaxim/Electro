@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172922">
+<title>Бриф проекта — Электромонтаж Экспо 2027</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ef;--white:#fff;--ink:#172922;--muted:#4f6057;--line:#d9dfd5;--accent:#d7f873;--green:#274939;--soft:#edf3e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+button,textarea{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:.18em}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #317954;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top-inner,.brand,.actions{display:flex;align-items:center}
+.top-inner{justify-content:space-between;gap:16px;min-height:74px}
+.brand{gap:12px;font-size:.88rem;font-weight:750;letter-spacing:.025em}
+.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--accent);border-radius:9px}
+.mark::before{content:"";width:15px;height:21px;background:currentColor;clip-path:polygon(56% 0,4% 57%,42% 57%,33% 100%,97% 39%,59% 39%,75% 0)}
+.actions{gap:15px}
+.save{color:var(--muted);font-size:.85rem}
+.button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:8px 15px;font-weight:700;font-size:.9rem}
+.button:hover{background:var(--soft)}
+.button-link{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+.button:disabled{opacity:.5;cursor:default}
+.save[data-unavailable]{display:block;color:#7d3b22}
+.primary{background:var(--accent);border-color:var(--accent)}
+.primary:hover{background:#c1e55d}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;position:relative;margin-top:30px;background:var(--ink);color:var(--white);border-radius:18px}
+.hero-copy{padding:36px 40px 33px;z-index:1}
+.eyebrow{margin:0 0 13px;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(2.45rem,5.3vw,4.5rem);line-height:.98;letter-spacing:-.069em;margin-bottom:19px}
+.hero-copy p:last-of-type{margin:0 0 21px;max-width:520px;color:#d5e4d8}
+.event{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.87rem;font-weight:650;color:#f4f7f2}
+.event span+span{border-left:1px solid #728176;padding-left:16px}
+.plan{display:grid;align-content:center;gap:12px;padding:30px 39px 25px 8px;background:radial-gradient(ellipse at center,#284638 0,transparent 73%)}
+.plan-caption{color:#d5e4d8;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.plan-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;transform:skewY(-5deg);padding-block:12px}
+.plan-grid i{display:block;aspect-ratio:1.23;background:#284438;border:1px solid #63816e;border-radius:2px}
+.plan-grid i:nth-child(12n + 6),.plan-grid i:nth-child(12n + 7){background:none;border-color:transparent}
+.plan-grid i:nth-child(9n + 3){background:#85a755;border-color:#a7c576}
+.plan-grid i:nth-child(17n + 4){background:var(--accent);border-color:var(--accent)}
+.plan-data{display:flex;gap:17px;color:#dce9db;font-size:.86rem}
+.plan-data strong{color:var(--accent)}
+.workspace{display:grid;grid-template-columns:251px minmax(0,1fr);gap:34px;margin-block:32px 48px;align-items:start}
+.rail{position:sticky;top:20px}
+.progress-card,.panel,.facts{background:var(--white);border:1px solid var(--line);border-radius:14px}
+.progress-card{padding:17px;margin-bottom:12px}
+.progress-copy{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.85rem}
+.progress-copy output{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:8px;margin-top:10px;appearance:none;border:0;border-radius:10px;background:var(--soft);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft)}
+progress::-webkit-progress-value{background:#51794a}
+progress::-moz-progress-bar{background:#51794a}
+nav{display:grid;gap:3px}
+.nav-button{appearance:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;min-height:43px;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 11px;font-size:.87rem}
+.nav-button:hover{background:#e9eee4}
+.nav-button[aria-current]{background:#e6efdd;border-color:#d3e1ca;font-weight:750}
+.nav-divider{width:100%;border:0;border-top:1px solid #b8c5b7;margin:8px 0 5px}
+.nav-count{font-size:.76rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.panel{padding:27px 30px}
+.panel-head{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.section-meta{color:var(--green);font-weight:700;font-size:.8rem;letter-spacing:.035em;margin:0 0 5px}
+h2{font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.12;letter-spacing:-.036em;margin-bottom:7px}
+.section-desc{color:var(--muted);margin:0}
+fieldset{border:0;min-width:0;margin:0;padding:0}
+dl{margin:0}dt{font-weight:750}dd{margin:4px 0 0;color:var(--muted)}
+.question{padding-block:21px 19px;border-bottom:1px solid var(--line)}
+.term{display:inline;border:0;border-bottom:1px dashed #b3bdb4;background:transparent;padding:0;font:inherit;line-height:inherit;text-align:inherit;cursor:help}
+.term:hover,.term[aria-expanded="true"]{border-bottom-color:#597263}
+.term-tip{position:fixed;z-index:5;width:max-content;max-width:min(320px,calc(100vw - 24px));padding:9px 11px;border:1px solid #3c5146;border-radius:8px;background:var(--ink);box-shadow:0 6px 20px #17292240;font-size:.8rem;line-height:1.45;color:#f4f7f2;pointer-events:none}
+legend{padding:0;font-weight:750;font-size:1.02rem;margin-bottom:5px}
+.hint{font-size:.87rem;color:var(--muted);margin:0 0 9px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:.88rem;line-height:1.3;cursor:pointer}
+.choice:hover{background:var(--soft)}
+.choice:has(input:checked){border-color:#6b895e;background:#e9f2df}
+.choice input{margin:0;width:16px;height:16px;flex:none;accent-color:var(--green)}
+textarea{display:block;width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid #aebcaf;border-radius:8px;background:var(--white)}
+details.note{margin-top:10px}
+summary{cursor:pointer;font-size:.88rem;font-weight:650;color:var(--green)}
+details.note textarea{margin-top:8px}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;padding-top:22px}
+.facts{margin-top:16px;padding:13px 18px}
+.facts summary{min-height:28px;align-content:center}
+.facts ul{margin:8px 0;padding-left:21px;font-size:.91rem}
+.foot{margin-top:15px;color:var(--muted);font-size:.83rem}
+@media(max-width:850px){
+.shell{width:calc(100% - 36px)}.workspace{grid-template-columns:195px minmax(0,1fr);gap:18px}
+.hero-copy{padding:30px}.plan{padding-right:24px}.panel{padding:23px}
+}
+@media(max-width:660px){
+.shell{width:calc(100% - 24px)}.top-inner{min-height:64px;flex-wrap:wrap;padding-block:8px}.actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.save{display:none}.save[data-unavailable]{font-size:.75rem}
+.hero{grid-template-columns:1fr;margin-top:15px}.hero-copy{padding:25px 21px}.event span+span{border:0;padding:0}.plan{display:none}
+.workspace{display:block;margin-top:17px}.rail{position:static;margin-bottom:14px}
+nav{display:flex;overflow:auto;padding:4px;scroll-padding:4px}.nav-divider{flex:0 0 1px;width:1px;border:0;background:#b8c5b7;margin:5px 4px}.nav-button{flex:none;gap:7px}.progress-card{margin-bottom:5px}
+.panel{padding:18px}.choice{width:100%}
+}
+@media print{
+.top,.rail,.footer-actions,.plan,.foot{display:none}.shell{width:100%}.workspace{display:block}.hero{grid-template-columns:1fr;background:white;color:black}.hero-copy{padding:0}.hero-copy p:last-of-type,.event,.eyebrow{color:black}.panel{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>ЭЛЕКТРОМОНТАЖ ЭКСПО</span></div>
+    <div class="actions"><a class="button button-link" href="journey.html">Карта целей</a><a class="button button-link" href="structure.html">Структура сайта</a><a class="button button-link" href="home-preview.html">Прототип главной</a><span class="save" id="save" role="status"></span><button type="button" class="button" id="import">Импорт JSON</button><button type="button" class="button primary" id="export">Скачать JSON</button></div>
+  </div>
+</header>
+<main class="shell">
+  <div id="term-tip" class="term-tip" role="tooltip" hidden></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <p class="facts" id="transfer-status" role="status" hidden></p>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ООО «Электра» · 2027</p>
+      <h1>Бриф проекта</h1>
+      <p>Уточним, кто будет пользоваться сайтом выставки, какие задачи он должен решать и что проверить в кликабельном прототипе.</p>
+      <div class="event"><span>27–28 апреля 2027</span><span>Екатеринбург-Экспо · Павильон № 1</span></div>
+    </div>
+    <div class="plan">
+      <div class="plan-caption">Условная схема павильона</div>
+      <div class="plan-grid" id="plan" aria-hidden="true"></div>
+      <div class="plan-data"><span><strong>146</strong> бутиков</span><span><strong>3 × 3 м</strong> каждый</span></div>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="rail" aria-label="Навигация по брифу">
+      <div class="progress-card">
+        <div class="progress-copy"><strong>Прогресс</strong><output id="progress-text"></output></div>
+        <progress id="progress" aria-label="Отвечено вопросов" value="0"></progress>
+      </div>
+      <nav id="navigation" aria-label="Разделы брифа"></nav>
+    </aside>
+    <div>
+      <div class="panel" id="panel"></div>
+      <details class="facts">
+        <summary>Что уже известно из ТЗ и о площадке</summary>
+        <ul>
+          <li>27–28 апреля 2027 года, МВЦ «Екатеринбург-Экспо», павильон № 1. Адрес комплекса — Екатеринбург, ЭКСПО-бульвар, 2. До остановки «Экспо бульвар» ходят автобусы № 44, 56, 65 и 66. У комплекса есть парковка. <a href="https://ekaterinburgexpo.ru/" target="_blank" rel="noopener noreferrer">Сайт МВЦ</a> · <a href="https://expoafisha.ru/ploshchadki/ekaterinburg-expo/" target="_blank" rel="noopener noreferrer">Карточка площадки</a></li>
+          <li>Обязательные маршруты для проверки — регистрация и получение QR-билета, выбор бутиков и заявка экспонента, обработка заявки и выгрузка в Excel. Публичные сценарии проверяются на телефоне и компьютере.</li>
+          <li>Сайт выставки на домене заказчика по HTTPS, с возможностью ежегодного использования. Поддержка телефона и компьютера в актуальных Chrome, Safari, Яндекс Браузере и Firefox.</li>
+          <li>Главная, «Посетителям», «Новости» и «Регистрация» — по согласованным макетам. 3D-павильон — этап 2. Предусмотрены каталог экспонентов, программа, новости и информация для посетителей.</li>
+          <li>Онлайн-регистрация посетителей и экспонентов с подтверждениями. Посетитель получает письмо с QR-билетом в течение 5 минут и может открыть билет на отдельной странице.</li>
+          <li>На интерактивной схеме 146 бутиков по 3 × 3 м. Нумерация 1–150, позиции № 38, 63, 88 и 113 отведены под проход и недоступны для выбора. Статусы: свободен, забронирован, подтверждён.</li>
+          <li>Экспонент отправляет заявку с номерами бутиков. Сотрудники видят заявки и регистрации, меняют статусы, управляют схемой и выгружают данные в Excel. Доступ зависит от роли.</li>
+          <li>Согласия на обработку данных в формах, опубликованная политика и защита данных по законодательству РФ. Резервное копирование ежедневно, восстановление из копии проверяется.</li>
+        </ul>
+      </details>
+      <p class="foot">Варианты можно дополнить комментарием. Чтобы передать ответы, скачайте JSON. Чтобы открыть полученный файл, нажмите «Импорт JSON». <button type="button" class="button" id="export-markdown">Скачать Markdown</button> <a href="https://elektraek.ru/" target="_blank" rel="noopener noreferrer">Сайт ООО «Электра»</a></p>
+    </div>
+  </div>
+  <noscript>Для заполнения и выгрузки брифа включите JavaScript.</noscript>
+</main>
+<script type="application/json" id="brief-defaults">{}</script>
+<script>
+const sections = [
+  {
+    title: "Цели и аудитория",
+    description: "Определите, какие действия важнее всего для организатора и для кого нужно проверить сценарии.",
+    questions: [
+      ["goal", "Какой результат от сайта для ООО «Электра» важнее всего?", "Выберите один главный результат.", "one", ["Больше регистраций посетителей", "Заполнение бутиков", "Меньше ручной работы организатора"]],
+      ["visitors", "Какие сегменты посетителей приоритетны?", "Можно выбрать несколько и указать цель каждого в комментарии.", "many", ["Электромонтажники и подрядчики", "Инженеры и проектировщики", "Закупщики и руководители", "Дистрибьюторы", "Студенты и начинающие специалисты"]],
+      ["exhibitors", "Какие сегменты экспонентов нужно учесть?", "", "many", ["Производители", "Поставщики и дистрибьюторы", "Монтажные и сервисные компании", "Партнёры выставки"]],
+      ["success", "По каким показателям команда организатора оценит результат?", "В комментарии можно указать целевые значения.", "many", ["Выданные билеты", "Фактические посещения", "Подтверждённые бутики", "Время обработки заявки", "Доля регистраций без помощи сотрудника"]],
+      ["roles", "Кого ещё нужно включить в прототип?", "", "many", ["Спикеры", "Партнёры и СМИ", "Сотрудники на входе", "Редакторы сайта"]]
+    ]
+  },
+  {
+    title: "Посетители и билеты",
+    description: "Опишите маршрут от первого визита на сайт до предъявления QR-билета на площадке.",
+    questions: [
+      ["visitor-job", "Что посетитель должен уметь сделать до регистрации?", "", "many", ["Понять тематику и условия входа", "Найти нужных экспонентов", "Посмотреть программу", "Узнать, как добраться", "Посмотреть схему павильона"]],
+      ["ticket-cost", "Какие условия действуют для входа на выставку?", "Укажите ограничения для разных категорий посетителей и цены, если они известны.", "one", ["Бесплатно по регистрации", "Оплата при регистрации", "Оплата на площадке", "Условия зависят от категории гостя"]],
+      ["ticket-model", "Как оформляется билет?", "", "one", ["Один билет на оба дня", "Выбор одного дня", "Можно выбрать один или оба дня"]],
+      ["visitor-fields", "Какие поля обязательны для получения билета?", "", "many", ["ФИО", "Электронная почта", "Телефон", "Компания", "Должность", "Город"]],
+      ["registration", "Как посетитель получает подтверждение?", "По ТЗ письмо с QR-билетом приходит в течение 5 минут. Уточните, с какого момента начинается отсчёт.", "one", ["Билет сразу после отправки формы", "Билет после проверки адреса почты", "Билет после проверки сотрудником"]],
+      ["ticket-recovery", "Что делать, если письмо с билетом не пришло?", "", "many", ["Открыть билет на экране успеха", "Запросить письмо повторно", "Исправить адрес почты", "Обратиться к организатору"]],
+      ["check-in", "Как проверяем QR на площадке?", "Если вход обслуживает отдельная система, укажите какую.", "one", ["Сканирование средствами сайта", "Сканирование системой площадки", "Сверка по списку без сканирования"]],
+      ["check-in-errors", "Какие ситуации на входе должен покрыть прототип?", "", "many", ["Билет уже отсканирован", "QR не читается", "Гость без телефона или письма", "На входе нет интернета"]]
+    ]
+  },
+  {
+    title: "Заявка экспонента",
+    description: "Уточните путь от интереса к участию до подтверждения заявки и публикации в каталоге.",
+    questions: [
+      ["exhibitor-job", "Что экспонент должен узнать до оформления заявки?", "", "many", ["Цены и что входит в стоимость", "Расположение и доступность бутиков", "Условия монтажа и заезда", "Сроки и документы", "Аудитория и тематика выставки"]],
+      ["exhibitor-order", "С чего начинается заявка?", "", "one", ["Выбор бутиков на схеме", "Заполнение данных о компании", "Оба варианта входа в один сценарий"]],
+      ["exhibitor-fields", "Какие сведения и файлы нужны при подаче заявки?", "", "many", ["Компания и ИНН", "Имя и должность контактного лица", "Почта и телефон", "Тематика и продукция", "Логотип и описание для каталога", "Реквизиты или документы"]],
+      ["application-decision", "Как заявка становится подтверждённой?", "", "one", ["Решение менеджера", "После согласования и подписания договора", "После оплаты", "В зависимости от пакета участия"]],
+      ["updates", "Как экспонент узнаёт о статусе и меняет заявку?", "", "many", ["Письма о смене статуса", "Страница заявки по ссылке", "Личный кабинет", "Изменение через менеджера", "Самостоятельная отмена или корректировка до подтверждения"]],
+      ["exhibitor-people", "Как команда экспонента получает пропуска?", "", "one", ["Менеджер оформляет пропуска", "Экспонент добавляет сотрудников после подтверждения", "Сотрудники проходят общую регистрацию", "Отдельные пропуска не нужны"]]
+    ]
+  },
+  {
+    title: "Схема и бронирование",
+    description: "Согласуйте, что видно на схеме и когда выбранное место перестаёт быть доступным.",
+    questions: [
+      ["map-public", "Что видно на публичной схеме?", "", "many", ["Номера и статусы бутиков", "Названия подтверждённых экспонентов", "Цены", "Входы, проходы и зоны", "Связь с карточкой экспонента"]],
+      ["map-select", "Какие комбинации бутиков разрешены в одной заявке?", "", "one", ["Только один бутик", "Несколько соседних", "Несколько любых свободных", "Правила зависят от зоны или пакета"]],
+      ["map-hold", "Когда свободное место становится забронированным?", "В комментарии укажите срок брони и условия возврата в статус «свободен».", "one", ["На время заполнения заявки", "После отправки заявки", "Когда менеджер одобрит бронь"]],
+      ["map-conflict", "Что предложить, если выбранное место заняли?", "", "many", ["Сохранить данные и предложить выбрать другой бутик", "Показать ближайшие свободные места", "Предложить лист ожидания", "Связать с менеджером"]],
+      ["map-mobile", "Как выбирать бутики с телефона и клавиатуры?", "", "many", ["Масштабирование и перемещение по схеме", "Список с номерами и статусами", "Поиск по номеру", "Фильтр по статусу"]],
+      ["map-asset", "Какие материалы есть по расстановке бутиков именно на этой выставке?", "Общая информация о павильоне уже есть. Нужна утверждённая схема расстановки 146 бутиков с проходами и входами. Укажите ссылку и ответственного.", "many", ["Утверждённый план с размерами", "Таблица номеров и категорий бутиков", "План входов и зон", "Чертёж или материалы для 3D"]]
+    ]
+  },
+  {
+    title: "Разделы и контент",
+    description: "Уточните, что искать в каталоге и программе, какие материалы доступны для макетов и как связать сайты.",
+    questions: [
+      ["catalog", "Как посетитель будет искать экспонентов?", "", "many", ["По названию", "По отрасли или продукции", "По номеру бутика", "По алфавитному списку", "Через схему павильона"]],
+      ["program", "Как посетитель будет пользоваться программой?", "", "many", ["Фильтровать по дню и времени", "Искать по теме, залу или спикеру", "Открывать карточку мероприятия", "Добавлять событие в календарь", "Регистрироваться на отдельные события"]],
+      ["practical", "Что нужно сообщить посетителям именно о днях выставки?", "Адрес и общий маршрут до комплекса уже известны. По проезду и парковке нужны только особые условия на 27–28 апреля, например въезд или ограничения для посетителей.", "many", ["Время работы и правила входа", "Проезд и парковка", "Доступная среда", "Гостиницы и питание", "Контакты и частые вопросы"]],
+      ["brand", "Как связать сайт выставки с корпоративным сайтом ООО «Электра»?", "", "one", ["Общие фирменные элементы и взаимные ссылки", "Самостоятельный стиль выставки со ссылкой на организатора", "Дизайн и материалы предоставляет заказчик"]],
+      ["content", "Какие материалы ООО «Электра» может передать для прототипа?", "Укажите ссылки, подходящие новости и кто утверждает материалы.", "many", ["Логотип и брендбук", "Фото предыдущих мероприятий", "Пример карточки экспонента", "Черновик программы", "Примеры новостей и текстов", "Примеры писем и билета"]]
+    ]
+  },
+  {
+    title: "Админ-панель",
+    description: "Опишите, кто обрабатывает заявки и регистрации, кто редактирует контент и как сотрудники работают вместе.",
+    questions: [
+      ["staff", "Какие роли нужны сотрудникам?", "В комментарии укажите, кто видит контакты, меняет статусы и может выгружать данные.", "many", ["Администратор", "Менеджер экспонентов", "Оператор регистрации", "Сотрудник на входе", "Редактор контента", "Руководитель с доступом на просмотр"]],
+      ["workflow", "Какие операции менеджер выполняет с заявками?", "", "many", ["Фильтрует и ищет заявки", "Подтверждает или отклоняет с причиной", "Запрашивает уточнения", "Переназначает бутик", "Отменяет бронь", "Смотрит историю изменений"]],
+      ["map-admin", "Что сотрудник должен менять на схеме самостоятельно?", "", "many", ["Статусы бутиков", "Привязку экспонентов", "Временные блокировки", "Размеры и конфигурацию мест", "План павильона целиком"]],
+      ["xlsx", "Какие выгрузки нужны в Excel?", "Добавьте необходимые колонки или ссылку на образец отчёта.", "many", ["Заявки экспонентов и статусы", "Занятость бутиков", "Регистрации посетителей", "Отметки прохода", "Выгрузка по фильтрам"]],
+      ["admin-errors", "Какие исключения нужно отработать в админ-панели?", "", "many", ["Дубликат заявки или регистрации", "Два сотрудника меняют одну запись", "Оператору недоступно действие", "В выгрузке нет строк", "Ошибка при массовом изменении"]]
+    ]
+  },
+  {
+    title: "Запуск и новый сезон",
+    description: "Уточните рабочие ограничения, связь с существующими системами и порядок обновления сайта.",
+    questions: [
+      ["hosting", "Где заказчик планирует разместить сайт выставки?", "При известном домене и хостинге укажите их в комментарии.", "one", ["На выделенном поддомене компании", "На отдельном домене заказчика", "В разделе действующего сайта"]],
+      ["integrations", "Какие системы должны обмениваться данными с сайтом?", "Укажите названия систем и доступные контакты ответственных.", "many", ["Корпоративная почта или сервис рассылки", "CRM или 1С", "Система входного контроля", "Веб-аналитика заказчика"]],
+      ["privacy", "Кто определяет правила работы с персональными данными?", "Укажите ответственного, ограничения хранения и доступные тексты согласий.", "one", ["Юрист заказчика", "ИТ и юрист заказчика совместно", "Заказчик привлекает внешних специалистов"]],
+      ["season", "Как организатор открывает новый сезон?", "", "one", ["Копирует настройки прошлого сезона в админке", "Создаёт новый сезон с нуля в админке", "Передаёт обновление подрядчику"]],
+      ["archive", "Что происходит после закрытия выставки?", "", "many", ["Публичный архив программы и участников", "Отдельная страница завершённой выставки", "Закрытие регистрации и заявок до нового сезона", "Внутренний архив для сотрудников"]],
+      ["ops", "Кто отвечает за эксплуатацию после запуска?", "Укажите, кто проверяет восстановление из ежедневных копий, обновляет контент и помогает в дни выставки.", "text"]
+    ]
+  },
+  {
+    title: "Приёмка прототипа",
+    description: "Зафиксируйте сценарии демонстрации, контрольные состояния и порядок согласования.",
+    questions: [
+      ["errors", "Какие состояния важно показать в кликабельном прототипе?", "", "many", ["Ошибка в форме с сохранением введённого", "Письмо не пришло или ссылка устарела", "Бутик стал недоступен", "Нет результатов или программа ещё не опубликована", "Загрузка или сбой сети", "Доступ ограничен ролью"]],
+      ["approval", "Кто согласует прототип и к каким датам?", "Укажите ответственного за финальное решение, дату показа и крайний срок обратной связи.", "text"]
+    ]
+  }
+];
+
+// Keep retired questions readable in JSON files exported before the briefing was shortened.
+const retiredQuestions = [
+  ["prototype", "Какие сценарии представитель заказчика должен пройти при согласовании?", "", "many", ["Регистрация → письмо → страница QR-билета", "Программа → карточка события", "Каталог → карточка → бутик на схеме", "Схема → заявка → подтверждение экспонента", "Админ-панель → статус → Excel", "Новый сезон → публикация"]],
+  ["prototypes", "Какие устройства нужно показать на согласовании?", "", "many", ["Мобильный посетитель и билет", "Мобильный экспонент и схема", "Десктопные публичные сценарии", "Десктопная админ-панель", "Мобильное сканирование на входе"]],
+  ["stage", "Что нужно согласовать в части 3D на этом этапе?", "", "one", ["Только место будущего 3D на главной", "Переход между 2D и будущим 3D", "Отдельный сценарий 3D для этапа 2"]]
+];
+const key = "electromontage-expo-2027-brief-v1";
+const clarify = "Нужно уточнить";
+const panel = document.getElementById("panel");
+const nav = document.getElementById("navigation");
+const saveStatus = document.getElementById("save");
+const total = sections.reduce((count, section) => count + section.questions.length, 0);
+let sectionIndex = 0;
+let answers = {};
+let storageAvailable = true;
+
+try {
+  answers = parseAnswers(document.getElementById("brief-defaults").textContent).answers;
+} catch {
+  // An unpublished or invalid default leaves the form blank.
+}
+
+try {
+  const draft = JSON.parse(localStorage.getItem(key));
+  if (draft) {
+    answers = draft.answers || {};
+    if (Number.isInteger(draft.section) && sections[draft.section]) sectionIndex = draft.section;
+  }
+} catch {
+  storageAvailable = false;
+}
+
+function saveDraft() {
+  if (storageAvailable) {
+    try {
+      localStorage.setItem(key, JSON.stringify({section: sectionIndex, answers}));
+    } catch {
+      storageAvailable = false;
+    }
+  }
+  saveStatus.toggleAttribute("data-unavailable", !storageAvailable);
+  saveStatus.textContent = storageAvailable ? "Черновик сохранён" : "Сохранение недоступно. Скачайте ответы";
+}
+
+function make(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function answered(id) {
+  const answer = answers[id];
+  return Boolean(answer?.choices?.length || answer?.note?.trim());
+}
+
+function updateProgress() {
+  let count = 0;
+  sections.forEach((section, index) => {
+    const done = section.questions.filter(([id]) => answered(id)).length;
+    count += done;
+    const button = nav.children[index];
+    button.lastChild.textContent = done + "/" + section.questions.length;
+    button.setAttribute("aria-label", section.title + ", отвечено " + done + " из " + section.questions.length);
+  });
+  const progress = document.getElementById("progress");
+  progress.max = total;
+  progress.value = count;
+  document.getElementById("progress-text").textContent = count + " из " + total;
+}
+
+function drawQuestion([id, title, hint, type, options]) {
+  const answer = answers[id] || {choices: [], note: ""};
+  const group = make("div", "question");
+  const fieldset = make("fieldset");
+  fieldset.append(withTerms("legend", "", title));
+  if (hint) {
+    const guidance = withTerms("p", "hint", hint);
+    guidance.id = id + "-hint";
+    fieldset.setAttribute("aria-describedby", guidance.id);
+    fieldset.append(guidance);
+  }
+  if (options) {
+    const choices = make("div", "choices");
+    for (const value of [...options, clarify]) {
+      const label = make("label", "choice");
+      const input = make("input");
+      input.type = type === "one" ? "radio" : "checkbox";
+      input.name = id;
+      input.value = value;
+      input.checked = answer.choices.includes(value);
+      label.append(input, document.createTextNode(value));
+      choices.append(label);
+    }
+    choices.addEventListener("change", ({target}) => {
+      const checked = Array.from(choices.querySelectorAll("input:checked"));
+      if (type === "many" && target.checked) {
+        for (const input of checked) {
+          if (input !== target && (target.value === clarify || input.value === clarify)) input.checked = false;
+        }
+      }
+      answer.choices = checked.filter(input => input.checked).map(input => input.value);
+      answers[id] = answer;
+      saveDraft();
+      updateProgress();
+    });
+    fieldset.append(choices);
+  }
+  const note = make("textarea");
+  note.value = answer.note;
+  note.rows = 3;
+  note.placeholder = options ? "Свой вариант или детали" : "Ваш ответ";
+  note.setAttribute("aria-label", (options ? "Комментарий. " : "Ответ. ") + title);
+  note.addEventListener("input", () => {
+    answer.note = note.value;
+    answers[id] = answer;
+    saveDraft();
+    updateProgress();
+  });
+  if (options) {
+    const details = make("details", "note");
+    details.open = Boolean(answer.note);
+    details.append(make("summary", "", "Свой вариант или комментарий"), note);
+    fieldset.append(details);
+  } else {
+    fieldset.append(note);
+  }
+  group.append(fieldset);
+  return group;
+}
+
+function sectionButton(label, className, onClick) {
+  const button = make("button", className, label);
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function renderSection(moveFocus = false) {
+  closeTermTip();
+  const section = sections[sectionIndex];
+  const header = make("header", "panel-head");
+  const title = make("h2", "", section.title);
+  title.tabIndex = -1;
+  header.append(
+    make("p", "section-meta", "Раздел " + (sectionIndex + 1) + " из " + sections.length),
+    title,
+    withTerms("p", "section-desc", section.description)
+  );
+  panel.replaceChildren(header, ...section.questions.map(drawQuestion));
+  const footer = make("div", "footer-actions");
+  const back = sectionButton("Назад", "button", () => goTo(sectionIndex - 1));
+  back.disabled = sectionIndex === 0;
+  const finalSection = sectionIndex === sections.length - 1;
+  const next = sectionButton(finalSection ? "Скачать JSON" : "Следующий раздел", "button primary", finalSection ? exportAnswers : () => goTo(sectionIndex + 1));
+  footer.append(back, next);
+  panel.append(footer);
+  for (const [index, button] of Array.from(nav.querySelectorAll("button")).entries()) {
+    if (index === sectionIndex) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  }
+  updateProgress();
+  if (moveFocus) title.focus();
+}
+
+const glossary = [
+  ["Заказчик", "ООО «Электра», от имени которого согласуют требования к сайту, предоставляют материалы и принимают прототип."],
+  ["Организатор", "Команда, которая проводит выставку и определяет правила участия, регистрации и входа."],
+  ["Сотрудник", "В вопросах о сайте — человек со стороны заказчика или организатора, который работает с заявками, регистрациями, схемой или контентом. Сотрудник экспонента — член команды компании-участника."],
+  ["Посетитель", "Гость выставки, который регистрируется и получает QR-билет."],
+  ["Экспонент", "Компания или организация, которая подаёт заявку на участие и выбирает один или несколько бутиков по правилам выставки."],
+  ["Бутик", "Выставочное место размером 3 × 3 м. В павильоне 146 бутиков с номерами из диапазона 1–150. Номера 38, 63, 88 и 113 отведены под проход."],
+  ["Заявка экспонента", "Запрос на участие с данными компании и номерами выбранных бутиков."],
+  ["Статус бутика", "Состояние места на схеме — свободен, забронирован или подтверждён."],
+  ["QR-билет", "Билет посетителя с QR-кодом. По ТЗ он отправляется по электронной почте в течение пяти минут после регистрации и доступен на странице билета."],
+  ["Админ-панель", "Рабочая часть сайта, где сотрудники просматривают заявки и регистрации, меняют статусы, управляют схемой и выгружают данные в Excel."],
+  ["Роль сотрудника", "Набор прав, который определяет, какие данные сотрудник видит и какие действия может выполнять."],
+  ["Сезон выставки", "Конкретный выпуск выставки со своими датами, программой, регистрациями и заявками. Сайт должен поддерживать ежегодное использование."],
+  ["Кликабельный прототип", "Связанные экраны, на которых можно пройти сценарий и проверить шаги, переходы и реакцию интерфейса."],
+  ["2D-схема и 3D-павильон", "2D-схема показывает расположение и статусы бутиков и позволяет выбирать места. 3D-павильон запланирован на второй этап."],
+  ["Регистрация посетителя", "Заполнение формы для получения QR-билета. Система сохраняет регистрацию и отправляет билет на указанную почту."],
+  ["Бронирование", "Временное закрепление бутика за заявкой."],
+  ["Каталог экспонентов", "Раздел сайта со списком участвующих компаний."],
+  ["Интеграция", "Обмен данными сайта с внешней системой, например с почтовым сервисом, CRM или системой входного контроля."],
+  ["Выгрузка Excel", "Файл с заявками или регистрациями, который сотрудник скачивает из админ-панели."],
+  ["JSON", "Формат файла с ответами брифа. Его можно скачать, передать другому участнику и загрузить обратно через «Импорт JSON»."]
+];
+
+const termForms = [
+  ["2D-схема и 3D-павильон", "3D-павильон[а-яё]*|2D-схем[а-яё]*|схем[а-яё]* павильон[а-яё]*"],
+  ["Статус бутика", "статус[а-яё]* бутик[а-яё]*"],
+  ["Заявка экспонента", "заяв[а-яё]* экспонент[а-яё]*|заяв(?:ка|ки|ке|ку|кой|ок|кам|ками|ках)"],
+  ["QR-билет", "QR(?:[-‑–]билет[а-яё]*)?|билет[а-яё]*"],
+  ["Роль сотрудника", "рол(?:ь|и|ей|ям|ями|ях)(?: сотрудник[а-яё]*)?"],
+  ["Организатор", "организатор[а-яё]*"],
+  ["Заказчик", "заказчик[а-яё]*"],
+  ["Сотрудник", "сотрудник[а-яё]*|менеджер[а-яё]*|оператор[а-яё]*"],
+  ["Экспонент", "экспонент[а-яё]*"],
+  ["Посетитель", "посетител[а-яё]*"],
+  ["Бутик", "бутик[а-яё]*"],
+  ["Админ-панель", "админ[-‑–]панел[а-яё]*|админк[а-яё]*"],
+  ["Сезон выставки", "сезон[а-яё]*"],
+  ["Кликабельный прототип", "(?:кликабельн[а-яё]* )?прототип[а-яё]*"],
+  ["Регистрация посетителя", "регистраци[а-яё]*(?: посетител[а-яё]*)?"],
+  ["Бронирование", "бронировани[а-яё]*|брон(?:ь|и|ей|ью)"],
+  ["Каталог экспонентов", "каталог[а-яё]*(?: экспонент[а-яё]*)?"],
+  ["Интеграция", "интеграци[а-яё]*"],
+  ["Выгрузка Excel", "выгруз[а-яё]*(?: в Excel)?|Excel"],
+  ["JSON", "JSON"]
+];
+const definitions = new Map(glossary);
+const termPattern = new RegExp("(?<![\\p{L}\\p{N}])(?:" + termForms.map(([, forms]) => "(" + forms + ")").join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+const termTip = document.getElementById("term-tip");
+let tipTimer;
+let activeTerm;
+
+function closeTermTip() {
+  clearTimeout(tipTimer);
+  if (activeTerm) {
+    activeTerm.setAttribute("aria-expanded", "false");
+    activeTerm.removeAttribute("aria-describedby");
+  }
+  activeTerm = undefined;
+  termTip.hidden = true;
+}
+
+function openTermTip(button, definition, delay) {
+  if (activeTerm === button && !termTip.hidden) return;
+  closeTermTip();
+  activeTerm = button;
+  const show = () => {
+    termTip.textContent = definition;
+    termTip.hidden = false;
+    const box = button.getBoundingClientRect();
+    const rightmost = window.innerWidth - termTip.offsetWidth - 12;
+    termTip.style.left = Math.max(12, Math.min(box.left, rightmost)) + "px";
+    const below = box.bottom + 7;
+    const top = below + termTip.offsetHeight <= window.innerHeight - 12
+      ? below : Math.max(12, box.top - termTip.offsetHeight - 7);
+    termTip.style.top = top + "px";
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", termTip.id);
+  };
+  if (delay) tipTimer = setTimeout(show, delay);
+  else show();
+}
+
+function withTerms(tag, className, text) {
+  const root = make(tag, className);
+  let end = 0;
+  for (const match of text.matchAll(termPattern)) {
+    const [term] = match;
+    const type = match.slice(1).findIndex(value => value !== undefined);
+    const definition = definitions.get(termForms[type][0]);
+    root.append(document.createTextNode(text.slice(end, match.index)));
+    const button = make("button", "term", term);
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") openTermTip(button, definition, 1000);
+    });
+    button.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && activeTerm === button) closeTermTip();
+    });
+    button.addEventListener("click", () => {
+      if (activeTerm === button && !termTip.hidden) closeTermTip();
+      else openTermTip(button, definition, 0);
+    });
+    button.addEventListener("blur", () => {
+      if (activeTerm === button) closeTermTip();
+    });
+    root.append(button);
+    end = match.index + term.length;
+  }
+  root.append(document.createTextNode(text.slice(end)));
+  return root;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeTermTip();
+});
+document.addEventListener("pointerdown", event => {
+  if (activeTerm && !activeTerm.contains(event.target)) closeTermTip();
+});
+window.addEventListener("scroll", closeTermTip, {passive: true});
+window.addEventListener("resize", closeTermTip);
+
+function showGlossary() {
+  closeTermTip();
+  for (const button of nav.querySelectorAll("[aria-current]")) button.removeAttribute("aria-current");
+  glossaryButton.setAttribute("aria-current", "page");
+  const header = make("header", "panel-head");
+  const title = make("h2", "", "Глоссарий");
+  title.tabIndex = -1;
+  header.append(title, make("p", "section-desc", "Термины, которые встречаются в брифе."));
+  const terms = make("dl");
+  for (const [term, definition] of glossary) {
+    const row = make("div", "question");
+    row.append(make("dt", "", term), make("dd", "", definition));
+    terms.append(row);
+  }
+  const footer = make("div", "footer-actions");
+  footer.append(sectionButton("Вернуться к вопросам", "button", () => goTo(sectionIndex)));
+  panel.replaceChildren(header, terms, footer);
+  title.focus();
+}
+
+function goTo(index) {
+  if (!sections[index]) return;
+  sectionIndex = index;
+  renderSection(true);
+  saveDraft();
+}
+
+const transferStatus = document.getElementById("transfer-status");
+const fileInput = document.getElementById("import-file");
+
+function notifyTransfer(message) {
+  transferStatus.hidden = false;
+  transferStatus.textContent = message;
+}
+
+function exportAnswers() {
+  const data = {format: key, answers, section: sectionIndex};
+  downloadFile(JSON.stringify(data, null, 2) + "\n", "application/json;charset=utf-8", "json");
+}
+
+function parseAnswers(text) {
+  const data = JSON.parse(text.replace(/^\uFEFF/, ""));
+  if (data?.format !== key || !data.answers || typeof data.answers !== "object" || Array.isArray(data.answers)) {
+    throw new Error("Выберите JSON, скачанный из этого брифа.");
+  }
+  const questions = new Map([...sections.flatMap(section => section.questions), ...retiredQuestions].map(question => [question[0], question]));
+  const imported = {};
+  for (const [id, answer] of Object.entries(data.answers)) {
+    const question = questions.get(id);
+    const choices = answer?.choices;
+    if (!question || typeof answer?.note !== "string" || !Array.isArray(choices) ||
+        (question[3] === "one" && choices.length > 1) ||
+        new Set(choices).size !== choices.length ||
+        (choices.includes(clarify) && choices.length > 1) ||
+        choices.some(value => !question[4] || (value !== clarify && !question[4].includes(value)))) {
+      throw new Error("Файл содержит неизвестный вопрос или недопустимый ответ.");
+    }
+    imported[id] = {choices, note: answer.note};
+  }
+  const section = Number.isInteger(data.section) && sections[data.section] ? data.section : 0;
+  return {answers: imported, section};
+}
+
+async function importAnswers(file) {
+  let draft;
+  try {
+    draft = parseAnswers(await file.text());
+  } catch (error) {
+    notifyTransfer(error instanceof SyntaxError ? "Не удалось прочитать JSON. Проверьте файл." : error.message);
+    return;
+  }
+  if (Object.keys(answers).some(answered) &&
+      !window.confirm("Импорт заменит текущие ответы. Загрузить ответы из файла?")) return;
+  answers = draft.answers;
+  sectionIndex = draft.section;
+  saveDraft();
+  renderSection();
+  notifyTransfer("Ответы из JSON загружены.");
+}
+
+function exportMarkdown() {
+  const date = new Intl.DateTimeFormat("ru-RU", {dateStyle: "long", timeZone: "Asia/Yekaterinburg"}).format(new Date());
+  const done = sections.reduce((count, section) => count + section.questions.filter(([id]) => answered(id)).length, 0);
+  const lines = ["# Бриф проекта — ЭЛЕКТРОМОНТАЖ ЭКСПО 2027", "", "ООО «Электра» · 27–28 апреля 2027 · Екатеринбург-Экспо, павильон № 1", "",
+    "Выгрузка от " + date + " · Отвечено " + done + " из " + total, ""];
+  for (const section of sections) {
+    lines.push("## " + section.title, "");
+    for (const [id, title] of section.questions) {
+      const answer = answers[id];
+      lines.push("### " + title);
+      if (answer?.choices?.length) lines.push(...answer.choices.map(value => "- " + value));
+      if (answer?.note?.trim()) lines.push("", answer.note.trim());
+      if (!answered(id)) lines.push("Ответ не заполнен.");
+      lines.push("");
+    }
+  }
+  downloadFile(lines.join("\n"), "text/markdown;charset=utf-8", "md");
+}
+
+function downloadFile(content, type, extension) {
+  const link = make("a");
+  link.href = URL.createObjectURL(new Blob([content], {type}));
+  link.download = "brief-electromontage-expo-2027." + extension;
+  document.body.append(link);
+  link.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(link.href);
+    link.remove();
+  }, 1000);
+}
+
+for (let index = 0; index < 60; index++) document.getElementById("plan").append(make("i"));
+sections.forEach((section, index) => {
+  const button = sectionButton("", "nav-button", () => goTo(index));
+  button.append(make("span", "", section.title), make("span", "nav-count"));
+  nav.append(button);
+});
+const glossaryButton = sectionButton("Глоссарий", "nav-button", showGlossary);
+nav.append(make("hr", "nav-divider"), glossaryButton);
+document.getElementById("export").addEventListener("click", exportAnswers);
+document.getElementById("export-markdown").addEventListener("click", exportMarkdown);
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  fileInput.value = "";
+  if (file) void importAnswers(file);
+});
+saveStatus.toggleAttribute("data-unavailable", !storageAvailable);
+saveStatus.textContent = storageAvailable ? "Черновик в браузере" : "Сохранение недоступно. Скачайте ответы";
+renderSection();
+</script>
+</body>
+</html>
