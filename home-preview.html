@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#c6d8e5">
 <title>Прототип главной — Электро 2027</title>
-<link rel="stylesheet" href="home-preview.css">
+<link rel="stylesheet" href="home-preview.css?v=review-round-3">
 <script defer src="vendor/three-r186.min.js"></script>
-<script defer src="home-scene.js?v=home-sections"></script>
-<script defer src="home-preview.js?v=home-sections"></script>
+<script defer src="home-scene.js?v=cursor-dots"></script>
+<script defer src="home-preview.js?v=editorial"></script>
+<link rel="stylesheet" href="prototype-comments.css">
+<script defer src="prototype-comments.js"></script>
+<script defer src="home-motion.js?v=review-round-3"></script>
 </head>
 <body>
 <nav class="project-bar" aria-label="Материалы проекта">
@@ -16,6 +19,7 @@
   <a href="journey.html">Карта целей</a>
   <a href="structure.html">Структура сайта</a>
   <a href="home-preview.html" aria-current="page">Прототип главной</a>
+  <button type="button" id="comment-toggle" aria-keyshortcuts="C" aria-pressed="false">Комментарии <kbd>C</kbd></button>
 </nav>
 <main>
   <div class="experience" id="experience">
@@ -23,7 +27,7 @@
       <div class="world">
         <canvas id="world-canvas" tabindex="-1" role="group" aria-label="Схема бутиков" aria-describedby="plan-keyboard" aria-hidden="true"></canvas>
       </div>
-      <div class="map-label" id="venue-label" hidden>
+      <div class="map-label" id="venue-label" data-comment-target="Метка павильона" data-comment-chapter="visit" hidden>
         <div class="pavilion-tag">
           <strong><i aria-hidden="true"></i> Павильон № 1</strong>
           <span>ЭКСПО-бульвар, 2</span>
@@ -41,29 +45,33 @@
           <a href="#pavilion" data-view="2">Схема павильона</a>
         </div>
       </div>
-      <section class="chapter hero" id="start" aria-labelledby="hero-title">
-        <div class="hero-content">
+      <section class="chapter hero" id="start" data-comment-target="Первый экран" aria-labelledby="hero-title">
+        <div class="hero-content" id="hero-copy" data-comment-target="Заголовок и действия">
           <h1 id="hero-title">Международная<br> выставка Электро<br> в Екатеринбурге</h1>
-          <p>Электрооборудование, светотехника и автоматизация зданий — в одном павильоне. Организатор — ООО «ЭЛЕКТРА».</p>
-          <dl class="event">
+          <p>Электрооборудование, светотехника<br>и автоматизация зданий в одном павильоне.</p>
+          <dl class="event" id="event-info" data-comment-target="Дата и адрес">
             <div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 2h2v3h6V2h2v3h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3zm-3 8h16V8H4zm3 4v3h3v-3zm7 0v3h3v-3z"/></svg>
               <dt>Когда</dt><dd>27–28 апреля 2027</dd>
             </div>
             <div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5.4-7 10.5-7 10.5S5 15.4 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a8 8 0 0 1 8 8c0 4.6-4.8 9.6-7.1 11.6a1.4 1.4 0 0 1-1.8 0C8.8 19.6 4 14.6 4 10a8 8 0 0 1 8-8m0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
               <dt>Адрес</dt><dd>ЭКСПО-бульвар, 2 · Павильон № 1</dd>
             </div>
           </dl>
+          <div class="hero-actions">
+            <a class="hero-ticket" href="structure.html#page-registration">Получить QR-билет</a>
+            <a class="hero-secondary" href="structure.html#page-exhibitors">Условия участия <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <a class="scroll-link" href="#visit" data-view="1">
           <span aria-hidden="true">↓</span> Как спланировать визит
         </a>
       </section>
-      <section class="chapter visit" id="visit" aria-labelledby="visit-title">
+      <section class="chapter visit" id="visit" data-comment-target="Выставочный центр" aria-labelledby="visit-title">
         <div class="visit-content">
-          <h2 id="visit-title">Приходите за одним<br> контрактом.<br> Уходите с пятью<br> разговорами.</h2>
-          <nav class="visit-bento" aria-label="Разделы выставки">
+          <h2 id="visit-title">Найдите тех,<br>с кем стоит<br>встретиться</h2>
+          <nav class="visit-bento" id="visit-links" data-comment-target="Плитки разделов" aria-label="Разделы выставки">
             <a class="visit-tile" href="structure.html#page-visitors">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4zM14 7v2m0 2v2m0 2v2"/></svg>
               <strong>Посетителям</strong><span>Билет, вход и проезд</span>
@@ -83,12 +91,12 @@
           </nav>
         </div>
       </section>
-      <section class="chapter floorplan" id="pavilion" aria-labelledby="floorplan-title">
-        <header class="floorplan-heading">
+      <section class="chapter floorplan" id="pavilion" data-comment-target="Схема павильона" aria-labelledby="floorplan-title">
+        <header class="floorplan-heading" id="plan-heading" data-comment-target="Заголовок схемы">
           <h2 id="floorplan-title">Найдите своё место на выставке</h2>
           <p id="plan-meta">Павильон № 1 · 146 бутиков по 3 × 3 м</p>
         </header>
-        <div class="floorplan-tools">
+        <div class="floorplan-tools" id="plan-legend" data-comment-target="Легенда схемы">
           <div class="booth-legend" aria-label="Статусы бутиков">
             <span data-status="free"><b></b> Свободно</span>
             <span data-status="reserved"><b></b> Забронировано</span>
@@ -99,7 +107,7 @@
         </div>
         <p id="plan-keyboard" class="visually-hidden">Вход слева, между бутиками № 31 и № 61. Используйте стрелки для выбора бутика и Enter для открытия карточки.</p>
         <p id="plan-announcement" class="visually-hidden" aria-live="polite"></p>
-        <aside class="booth-panel" id="booth-panel" aria-label="Информация о выбранном бутике" hidden>
+        <aside class="booth-panel" id="booth-panel" data-comment-target="Карточка бутика" aria-label="Информация о выбранном бутике" hidden>
           <button type="button" id="close-booth" aria-label="Закрыть карточку бутика">×</button>
           <div id="booth-info" class="booth-info" aria-live="polite"></div>
         </aside>
@@ -107,56 +115,261 @@
       <p id="scene-fallback" class="scene-fallback" hidden>В этом браузере недоступен WebGL.</p>
     </div>
   </div>
-  <div class="home-followup">
-    <section class="home-band home-topics" id="topics" aria-labelledby="topics-title">
+  <div class="home-followup" id="home-followup">
+    <section class="home-band home-topics" id="topics" data-comment-target="Тематика выставки" aria-labelledby="topics-title">
       <div class="band-inner">
-        <h2 id="topics-title">Что можно найти<br>на выставке</h2>
-        <div class="topic-grid">
-          <article>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 7 18h8l-1 11 11-15h-8z"/></svg>
+        <div class="band-lead">
+          <h2 id="topics-title">Что можно найти на выставке</h2>
+          <p>Привези задачу по объекту — от питания до управления зданием. Здесь можно сравнить подходы и обсудить детали.</p>
+        </div>
+        <div class="topic-grid" id="topic-grid" data-comment-target="Направления выставки">
+          <article class="topic-card" data-react>
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path d="m7 68 44 22 37-19-44-22zM7 73l44 22 37-19v-5M7 68v5m44 17v5"/>
+              <path d="m23 27 22-11 28 14-22 11zM23 27v36l28 14V41"/>
+              <path class="icon-face" d="m51 41 22-11v36L51 77z"/>
+              <path d="m31 43 12 6v13l-12-6zM34 48l6 3m-6 1 6 3m8-30 7-4m1 8 7-4"/>
+            </svg>
             <h3>Электрооборудование</h3>
             <p>Сравнить решения для распределения, защиты и подключения на объекте.</p>
+            <div class="topic-tags"><span>Щиты и защита</span><span>Кабель</span></div>
           </article>
-          <article>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24h8m-6 4h4m-6-7v-2a7 7 0 1 1 8 0v2M16 2v2M5 6l2 2m18 0 2-2M3 15h3m20 0h3"/></svg>
+          <article class="topic-card" data-react>
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path d="m10 71 37 19 39-19-37-19zM10 75l37 20 39-20v-4M10 71v4m37 15v5"/>
+              <path d="m13 39 53-27 20 10-53 27zM13 39v8l20 10v-8"/>
+              <path class="icon-face" d="m33 49 53-27v8L33 57z"/>
+              <path d="m20 54-1 10m13-1-1 10m14-13 1 12m14-20 2 10m12-18 3 8"/>
+            </svg>
             <h3>Светотехника</h3>
             <p>Подобрать освещение под помещение и обсудить требования к проекту.</p>
+            <div class="topic-tags"><span>Светильники</span><span>Управление светом</span></div>
           </article>
-          <article>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="2"/><path d="M13 13h6v6h-6zM4 12h4m-4 8h4m16-8h4m-4 8h4M12 4v4m8-4v4m-8 16v4m8-4v4"/></svg>
+          <article class="topic-card" data-react>
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path d="m8 65 44 23 36-18-44-23zM8 70l44 23 36-18v-5M8 65v5m44 18v5"/>
+              <path d="m18 31 15-8 29 15-15 8zM18 31v26l29 15V46"/>
+              <path class="icon-face" d="m47 46 15-8v26l-15 8z"/>
+              <path d="m25 42 14 7v11l-14-7zM48 22l15-8 19 10-15 8v25l15-8V24M48 22v7M48 22l19 10"/>
+              <path d="m71 35 7-4m-7 10 7-4m-7 10 7-4"/>
+            </svg>
             <h3>Автоматизация зданий</h3>
             <p>Посмотреть, как связать освещение, инженерные системы и диспетчеризацию.</p>
+            <div class="topic-tags"><span>Датчики</span><span>Диспетчеризация</span></div>
           </article>
+          <article class="topic-card" data-react><svg viewBox="0 0 96 96" aria-hidden="true"><ellipse cx="43" cy="44" rx="30" ry="16"/><ellipse cx="43" cy="44" rx="17" ry="8"/><path d="M13 44v13c0 9 13 16 30 16 15 0 28-6 30-14V44M22 55c7 7 22 10 36 6m-36 0c7 7 22 10 35 6M57 66l15 9 12-6"/><path class="icon-face" d="m80 66 7-4 7 4-7 4z"/><path d="m87 62 4-3m1 6 4-3"/></svg><h3>Кабель и соединения</h3><p>Сопоставить кабель, клеммы и способы подключения.</p></article>
+          <article class="topic-card" data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m10 47 39-20 36 19-39 21zM10 47v20l36 19V67"/><path class="icon-face" d="m46 67 39-21v20L46 86z"/><path d="m12 45 6-16 37-19 27 17 3 19m-67-17 30 16 34-18M48 45l-2 22m-17-44 2-6 14-7 4 3m-24 48 10 5v7l-10-5z"/><path d="m57 62 13-7" stroke="#fafafa"/></svg><h3>Монтаж и инструменты</h3><p>Примерить инструменты, крепёж и расходные материалы к задачам объекта.</p></article>
+          <article class="topic-card" data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m10 53 23-35 51 24-23 35zM10 53v10l51 24V77"/><path class="icon-face" d="m61 77 23-35v10L61 87z"/><path d="m24 47 12-19 33 16-12 19zM32 47l8 3 7-5 3 9 8 1m-40 6 11 5m10 4 11 5"/></svg><h3>Измерения и испытания</h3><p>Обсудить приборы, контроль параметров и проверку оборудования.</p></article>
+          <button type="button" class="topic-more" hidden>Показать все <span aria-hidden="true">+</span></button>
+          <article class="topic-card topic-extra" data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m11 68 43 22 31-16-43-22zM11 73l43 22 31-16v-5M11 68v5m43 17v5M26 19l34-7 15 10-34 7zM26 19v27c0 12 8 23 17 32l16-5"/><path d="m41 29 34-7v27c0 13-8 21-16 24-13-11-18-22-18-32z" fill="#eee"/><path d="m49 45 7 6 12-15"/></svg><h3>Электробезопасность</h3><p>Сравнить решения по защите и требования к их применению.</p></article>
+          <article class="topic-card topic-extra" data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 68 38-19 40 20-38 20zM9 73l40 20 38-19v-5M9 68v5m40 16v4M19 35l25-13 35 17-25 13zM19 35v22l35 18V52"/><path class="icon-face" d="m54 52 25-13v22L54 75z"/><path d="m34 29 1-8 8-4 8 4-1 4m9 10v-7l8-4 8 4v8M36 47l-6 6 10 5-4 8 9-8-10-5z"/></svg><h3>Резервное питание</h3><p>Обсудить сценарии бесперебойного питания и требования к резерву.</p></article>
         </div>
       </div>
     </section>
-    <section class="home-band home-route" id="plan-your-visit" aria-labelledby="route-title">
+    <section class="home-band home-about" id="about" data-comment-target="О выставке" aria-labelledby="about-title">
       <div class="band-inner">
-        <h2 id="route-title">Соберите свой маршрут<br>по выставке</h2>
-        <div class="route-grid">
-          <a href="structure.html#page-program">
-            <h3>Программа</h3>
-            <p>Выберите сессии по теме и распределите их по дням.</p>
-            <span>К программе <span aria-hidden="true">↗</span></span>
-          </a>
-          <a href="structure.html#page-directory">
-            <h3>Каталог экспонентов</h3>
-            <p>Найдите компании по своей задаче и наметьте, с кем встретиться.</p>
-            <span>К экспонентам <span aria-hidden="true">↗</span></span>
-          </a>
+        <div class="about-story">
+          <h2 id="about-title">О выставке</h2>
+          <p class="about-intro">«Электро» собирает производителей, поставщиков и специалистов, которые выбирают оборудование для реальных объектов.</p>
+          <p>На стендах можно сравнить образцы и обсудить монтаж с поставщиками. Деловая программа и рабочие встречи помогут найти решение для следующего проекта.</p>
+          <dl class="review-metrics" aria-label="Параметры выставки 2027">
+            <div><dt>Дня выставки</dt><dd>2</dd></div>
+            <div><dt>Бутиков по плану</dt><dd>146</dd></div>
+            <div><dt>Площадь бутика</dt><dd>9 <span>м²</span></dd></div>
+          </dl>
+        </div>
+        <figure class="about-portrait">
+          <div class="review-photo photo-hall" role="img" aria-label="Посетители и стенды выставки электрооборудования"></div>
+          <figcaption>Тематическая иллюстрация</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="home-band home-exhibitors" id="exhibitor-feed" data-comment-target="Лента экспонентов" aria-labelledby="exhibitor-feed-title">
+      <div class="band-inner">
+        <div class="band-lead review-lead"><h2 id="exhibitor-feed-title">Экспоненты</h2><p>Названия демонстрационные. Состав участников появится в каталоге.</p></div>
+        <ul class="exhibitor-strip" id="exhibitor-strip" data-comment-target="Сетка экспонентов" aria-label="Демонстрационные экспоненты" role="list">
+          <li data-react><span>Контур<br>Кабель</span></li><li data-react><span>Вольт Лаб</span></li><li data-react><span>Панель<br>Автоматика</span></li><li data-react><span>Световая<br>Линия</span></li><li data-react><span>Север<br>Электрощит</span></li>
+          <li data-react><span>Реле<br>Инжиниринг</span></li><li data-react><span>Точка Тока</span></li><li data-react><span>Модуль<br>Энерго</span></li><li data-react><span>Люмен<br>Проект</span></li>
+          <li class="catalog-tile"><a href="structure.html#page-directory">К каталогу <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="home-band home-program" id="plan-your-visit" data-comment-target="Программа" aria-labelledby="route-title">
+      <div class="band-inner">
+        <div class="band-lead review-lead"><h2 id="route-title">Деловая программа</h2><p>Выберите день и посмотрите, когда запланировать встречу между сессиями.</p></div>
+        <div class="program-timeline" id="program-days" data-comment-target="Дни программы">
+          <div class="schedule-header">
+            <fieldset class="schedule-switch" hidden>
+              <legend class="visually-hidden">День программы</legend>
+              <label><input type="radio" name="schedule-day" value="schedule-27" checked> <span>27 апреля</span></label>
+              <label><input type="radio" name="schedule-day" value="schedule-28"> <span>28 апреля</span></label>
+            </fieldset>
+            <span class="schedule-status">Пример расписания</span>
+          </div>
+          <div class="schedule-body">
+            <section class="schedule-day" id="schedule-27" aria-label="27 апреля">
+              <h3>27 апреля</h3>
+              <div class="schedule-scroll" data-drag-scroll tabindex="0" role="region" aria-label="Горизонтальная шкала времени">
+                <ol>
+                  <li style="--slot-minutes: 30">
+                    <span class="schedule-tick" aria-hidden="true">10:00</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>10:00</time>–<time>10:30</time></span><strong>Открытие выставки</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Можно начать с обхода экспозиции и знакомства с направлениями.</p>
+                    </details>
+                  </li>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">10:30</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>10:30</time>–<time>11:30</time></span><strong>Электроснабжение объектов</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Обзор решений для распределения и защиты.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-gap" style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">11:30</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>11:30</time>–<time>12:30</time></span><strong>Окно для встреч</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Час на переговоры или посещение стендов вне деловой программы.</p>
+                    </details>
+                  </li>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">12:30</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>12:30</time>–<time>13:30</time></span><strong>Светотехника в проектах</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Обсуждение подбора светильников и управления освещением.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-gap" style="--slot-minutes: 90">
+                    <span class="schedule-tick" aria-hidden="true">13:30</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>13:30</time>–<time>15:00</time></span><strong>Окно для встреч</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Полтора часа на встречи с поставщиками и осмотр образцов.</p>
+                    </details>
+                  </li>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">15:00</span>
+                    <details name="schedule-27">
+                      <summary><span class="schedule-time"><time>15:00</time>–<time>16:00</time></span><strong>Автоматизация зданий</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Демонстрации сценариев управления и диспетчеризации.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-end" aria-hidden="true"><span class="schedule-tick">16:00</span></li>
+                </ol>
+              </div>
+            </section>
+            <section class="schedule-day" id="schedule-28" aria-label="28 апреля">
+              <h3>28 апреля</h3>
+              <div class="schedule-scroll" data-drag-scroll tabindex="0" role="region" aria-label="Горизонтальная шкала времени">
+                <ol>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">10:00</span>
+                    <details name="schedule-28">
+                      <summary><span class="schedule-time"><time>10:00</time>–<time>11:00</time></span><strong>Низковольтное оборудование</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Сравнение подходов к комплектации и монтажу.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-gap" style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">11:00</span>
+                    <details name="schedule-28">
+                      <summary><span class="schedule-time"><time>11:00</time>–<time>12:00</time></span><strong>Окно для встреч</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Час на переговоры, вопросы экспонентам и повторные визиты.</p>
+                    </details>
+                  </li>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">12:00</span>
+                    <details name="schedule-28">
+                      <summary><span class="schedule-time"><time>12:00</time>–<time>13:00</time></span><strong>Измерения и испытания</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Разбор задач диагностики и контроля параметров.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-gap" style="--slot-minutes: 90">
+                    <span class="schedule-tick" aria-hidden="true">13:00</span>
+                    <details name="schedule-28">
+                      <summary><span class="schedule-time"><time>13:00</time>–<time>14:30</time></span><strong>Окно для встреч</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Полтора часа на стенды, перерыв и запланированные разговоры.</p>
+                    </details>
+                  </li>
+                  <li style="--slot-minutes: 60">
+                    <span class="schedule-tick" aria-hidden="true">14:30</span>
+                    <details name="schedule-28">
+                      <summary><span class="schedule-time"><time>14:30</time>–<time>15:30</time></span><strong>Монтаж и эксплуатация</strong><span class="schedule-toggle" aria-hidden="true"></span></summary>
+                      <p>Обсуждение практических задач на объекте.</p>
+                    </details>
+                  </li>
+                  <li class="schedule-end" aria-hidden="true"><span class="schedule-tick">15:30</span></li>
+                </ol>
+              </div>
+            </section>
+          </div>
+          <div class="schedule-footer">
+            <p class="schedule-note"><span class="drag-hint" hidden>Потяните шкалу, чтобы увидеть весь день. </span>Официальное расписание опубликует организатор.</p>
+            <div class="editorial-nav schedule-controls" hidden>
+              <button type="button" data-schedule-step="-1" aria-label="Более раннее время">←</button>
+              <button type="button" data-schedule-step="1" aria-label="Более позднее время">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="review-cta" href="structure.html#page-program">Подробнее о программе <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-band home-reasons" id="why-exhibit" data-comment-target="Зачем участвовать" aria-labelledby="reasons-title">
+      <div class="band-inner">
+        <div class="band-lead review-lead"><h2 id="reasons-title">Зачем участвовать</h2><p>Восемь задач, с которыми имеет смысл приехать производителям, поставщикам и сервисным компаниям.</p></div>
+        <div class="reason-list reason-bento" id="reason-list" data-comment-target="Причины участия">
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 69 42 22 36-19-42-22zM9 74l42 22 36-19v-5M9 69v5m42 17v5M23 28l27-14 23 12-27 14zM23 28v37l23 12V40"/><path class="icon-face" d="m46 40 27-14v37L46 77z"/><path d="m28 38 12 6v13l-12-6zm1 19 10 5m-10 0 10 5m13-16 14-7m-14 14 14-7" stroke-width="2"/></svg><h3>Показать оборудование</h3><p>Демонстрируйте работу изделия и отвечайте на технические вопросы.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 72 42 21 36-18-42-21zM9 77l42 21 36-18v-5m-36 18v5M21 40l25-13 28 14-25 13zM21 40v6l28 14v-6"/><path class="icon-face" d="m49 54 25-13v6L49 60z"/><path d="M29 51v14m36-13v14m-17-6v14M13 48l10 5v12l-10-5zm60-17 9 5v12l-9-5zM31 28v-8l11 5v5"/></svg><h3>Встретить заказчиков</h3><p>Обсуждайте конкретные объекты с инженерами и монтажными командами.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m7 70 43 22 39-20-43-22zM7 75l43 22 39-20v-5m-39 20v5M19 41l20-11 15 8-20 11zM19 41v21l15 8V49m19-23 20-10 15 8-20 10zM53 26v21l15 8V34"/><path class="icon-face" d="m34 49 20-11v21L34 70zm34-15 20-10v21L68 55z"/><path d="m44 38 13-7m-1 20 11-5m-24 24 25-12"/></svg><h3>Найти партнёров</h3><p>Знакомьтесь с поставщиками, дилерами и дистрибьюторами.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 70 42 22 37-19-42-22zM9 75l42 22 37-19v-5m-37 19v5M18 42l18-9 18 9-18 9zm0 0v15l18 9V51m14 4 18-9 18 9-18 9zM50 55v15l18 9V64M35 24l18-9 18 9-18 9zm0 0v10m18-1v15"/><path class="icon-face" d="m36 51 18-9v15l-18 9zm32 13 18-9v15l-18 9zM53 33l18-9v15l-18 9z"/></svg><h3>Представить ассортимент</h3><p>Покажите, какие задачи покрывает линейка, на реальных образцах.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m8 71 42 22 37-19-42-22zM8 76l42 22 37-19v-5m-37 19v5M16 31l38 19v25L26 61l-10 4zm9 12 19 9m-19-1 15 7m12-31 24-12v24L64 45v8l-10-4z"/><path class="icon-face" d="m54 27 22-12 7 4-22 12v21l-7-3z"/><path d="m63 29 9-5m-9 12 9-5"/></svg><h3>Получить обратную связь</h3><p>Уточните, какие характеристики важны заказчикам и где им нужны доработки.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m8 68 43 22 37-19-43-22zM8 73l43 22 37-19v-5m-37 19v5M16 34l28-14 36 18-28 14zM16 34v27l36 18V52"/><path class="icon-face" d="m52 52 28-14v27L52 79z"/><path d="M28 28v-7l13-7 12 6v4M39 46v7l14 7 14-7v-7m-29 6 4 9 8 4 4-5"/></svg><h3>Показать компетенции</h3><p>Разберите технический кейс и объясните свой подход к монтажу или сервису.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 69 42 22 36-19-42-22zM9 74l42 22 36-19v-5m-36 19v5M15 37l26-13 18 9-26 13zm0 0v14l18 9V46m6 10 26-13 18 9-26 13zM39 56v14l18 9V65"/><path class="icon-face" d="m33 46 26-13v14L33 60zm24 19 26-13v14L57 79z"/><path d="m45 54 12-6m-20 12 12-6m-28-11 6 3m18 16 6 3"/></svg><h3>Обсудить совместимость</h3><p>Сверьте решения с проектировщиками и найдите варианты совместного применения.</p></article>
+          <article data-react><svg viewBox="0 0 96 96" aria-hidden="true"><path d="m9 69 42 22 36-19-42-22zM9 74l42 22 36-19v-5m-36 19v5M25 21l16-8 28 14-16 8zM25 21v43l28 14V35"/><path class="icon-face" d="m53 35 16-8v43l-16 8z"/><path d="m31 35 15 8m-15-1 15 8m-15 0 8 4m-7 5 4 5 10-7M29 23l11-5 9 4-11 6z"/></svg><h3>Продолжить переговоры</h3><p>Назначьте встречу и договоритесь о следующем шаге по поставке или проекту.</p></article>
+        </div>
+        <a class="review-cta" href="structure.html#page-exhibitors">Условия участия <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-band home-news" id="news" data-comment-target="Новости" aria-labelledby="news-title">
+      <div class="band-inner">
+        <div class="news-header">
+          <div class="band-lead review-lead"><h2 id="news-title">Новости выставки</h2><p class="news-lead">Новости готовятся. Пока собрали главное для визита и участия.</p></div>
+          <a class="review-cta" href="structure.html#page-news">К разделу новостей <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="news-list news-cards" id="news-list" data-comment-target="Лента новостей" role="list" aria-label="Материалы для подготовки">
+          <li class="news-feature"><a href="about.html"><div class="review-photo photo-hall" aria-hidden="true"></div><span class="news-copy"><small>27–28 апреля 2027 · Екатеринбург-Экспо</small><strong>Даты и место выставки</strong></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="#pavilion" data-view="2"><div class="review-photo photo-light" aria-hidden="true"></div><span><strong>Схема павильона № 1</strong><small>Номера бутиков, проходы и расположение входа.</small></span><span aria-hidden="true">↑</span></a></li>
+          <li><a href="#venue"><div class="review-photo photo-work" aria-hidden="true"></div><span><strong>Как добраться</strong><small>Адрес площадки, карта и остановка транспорта.</small></span><span aria-hidden="true">↘</span></a></li>
+          <li><a href="structure.html#page-exhibitors"><div class="review-photo photo-talk" aria-hidden="true"></div><span><strong>Как стать экспонентом</strong><small>Условия участия и выбор места для компании.</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="home-band home-venue" id="venue" data-comment-target="Как добраться" aria-labelledby="venue-title">
+      <div class="venue-map" id="venue-map" data-comment-target="Карта проезда">
+        <iframe title="Расположение Екатеринбург-Экспо на карте OpenStreetMap" loading="lazy" tabindex="-1" src="https://www.openstreetmap.org/export/embed.html?bbox=60.7230%2C56.7525%2C60.7855%2C56.7835&amp;layer=mapnik&amp;marker=56.767732%2C60.759198"></iframe>
+      </div>
+      <div class="band-inner">
+        <div class="venue-info" id="venue-info" data-comment-target="Адрес и контакты">
+          <h2 id="venue-title">Как добраться</h2>
+          <dl class="venue-facts">
+            <div><dt>Площадка</dt><dd>Екатеринбург-Экспо<br>ЭКСПО-бульвар, 2 · Павильон № 1</dd></div>
+            <div><dt>На автобусе</dt><dd>№ 44, 56, 65 и 66 до остановки «Экспо бульвар»</dd></div>
+            <div><dt>Организатор · ООО «ЭЛЕКТРА»</dt><dd><a href="tel:+73432862871">+7 (343) 286-28-71</a><a href="mailto:info@elektraek.ru">info@elektraek.ru</a></dd></div>
+          </dl>
+          <p class="venue-messenger-note">Ссылки на WhatsApp, Telegram и MAX уточняются.</p>
         </div>
       </div>
     </section>
-    <section class="home-band home-participation" id="participation" aria-labelledby="participation-title">
+    <section class="home-band home-participation" id="participation" data-comment-target="Посещение и участие" aria-labelledby="participation-title">
       <div class="band-inner">
-        <h2 id="participation-title">Приезжайте за решениями.<br>Привозите свои.</h2>
-        <div class="participation-grid">
-          <article>
+        <h2 id="participation-title">Получите билет или выберите место</h2>
+        <div class="participation-grid" id="participation-links" data-comment-target="Действия посетителя и экспонента">
+          <article data-react>
+            <svg class="cta-object" viewBox="0 0 96 84" aria-hidden="true"><path fill="#f3f0ff" d="m7 34 43-24 39 22-43 24z"/><path fill="#7777af" d="M7 34v11l39 22V56z"/><path fill="#a4a0ef" d="m46 56 43-24v11L46 67z"/><path d="m32 29 21 12m-27-7 20 11m8-26 17 9" stroke="#372e72" stroke-width="3"/></svg>
             <h3>Посетителям</h3>
             <p>Сравните оборудование и обсудите свой проект с поставщиками.</p>
             <a class="band-button" href="structure.html#page-registration">К регистрации <span aria-hidden="true">↗</span></a>
           </article>
-          <article>
+          <article data-react>
+            <svg class="cta-object" viewBox="0 0 96 84" aria-hidden="true"><path fill="#eeebff" d="m10 47 37-22 38 22-37 23z"/><path fill="#7777af" d="M10 47v9l38 23v-9z"/><path fill="#a4a0ef" d="m48 70 37-23v9L48 79z"/><path fill="#c8c2ff" d="m29 35 20-12 20 12-20 12z"/><path fill="#8a86ce" d="m29 35 20 12v18L29 53z"/><path fill="#efedff" d="m49 47 20-12v18L49 65z"/></svg>
             <h3>Экспонентам</h3>
             <p>Покажите оборудование и выберите место для встреч и демонстраций.</p>
             <a class="band-button" href="#pavilion" data-view="2">Выбрать бутик <span aria-hidden="true">↑</span></a>
@@ -164,30 +377,50 @@
         </div>
       </div>
     </section>
-    <section class="home-band home-venue" id="venue" aria-labelledby="venue-title">
-      <div class="band-inner">
-        <div>
-          <h2 id="venue-title">Встретимся<br>в Екатеринбурге</h2>
-          <p>Екатеринбург-Экспо, павильон № 1<br>ЭКСПО-бульвар, 2</p>
-          <a class="band-button" href="structure.html#page-visitors">Проезд и вход <span aria-hidden="true">↗</span></a>
-        </div>
-        <time datetime="2027-04-27">27–28<span>апреля 2027</span></time>
-      </div>
-    </section>
   </div>
 </main>
-<footer class="home-footer">
+<footer class="home-footer" id="site-footer" data-comment-target="Подвал">
   <div class="band-inner">
     <div>
       <a class="wordmark" href="#start" data-view="0"><span class="mark" aria-hidden="true">ϟ</span><span>ЭЛЕКТРО<strong> 2027</strong></span></a>
       <p>Организатор — ООО «ЭЛЕКТРА»</p>
     </div>
     <nav aria-label="Ссылки в подвале">
+      <a href="about.html">О выставке</a>
       <a href="structure.html#page-program">Программа</a>
       <a href="structure.html#page-directory">Экспоненты</a>
+      <a href="structure.html#page-exhibitors">Условия участия</a>
+      <a href="structure.html#page-news">Новости</a>
       <a href="structure.html#page-privacy">Политика обработки данных</a>
     </nav>
   </div>
 </footer>
+<div id="comment-outline" hidden aria-hidden="true"><span></span></div>
+<div class="comment-bar" id="comment-bar" hidden>
+  <span class="comment-mode-label"><b>Режим комментариев</b><small>Нажмите на контейнер или выберите его из списка</small></span>
+  <select id="comment-targets" aria-label="Выбрать контейнер"></select>
+  <button type="button" id="comment-show" aria-expanded="false" aria-controls="comment-panel"></button>
+  <button type="button" id="comment-exit" aria-label="Выйти из режима комментариев">×</button>
+</div>
+<aside class="comment-panel" id="comment-panel" aria-labelledby="comment-list-title" hidden>
+  <header><h2 id="comment-list-title">Комментарии</h2><button type="button" id="comment-close" aria-label="Закрыть список">×</button></header>
+  <div class="comment-list" id="comment-list"></div>
+  <footer>
+    <p id="comment-source"></p>
+    <button type="button" id="comment-export">Скачать JSON</button>
+    <button type="button" id="comment-import">Импорт JSON</button>
+    <input type="file" id="comment-file" accept=".json,application/json" hidden>
+  </footer>
+</aside>
+<div class="comment-popover" id="comment-popover" role="dialog" aria-labelledby="comment-title" hidden>
+  <header><div><h2 id="comment-title"></h2><p id="comment-context"></p></div><button type="button" id="comment-dismiss" aria-label="Закрыть форму комментария">×</button></header>
+  <form id="comment-form">
+    <label for="comment-text" id="comment-text-label">Комментарий</label>
+    <textarea id="comment-text" rows="4" maxlength="4000" required></textarea>
+    <p id="comment-error" role="alert" hidden></p>
+    <button class="comment-primary" id="comment-submit" type="submit">Добавить</button>
+  </form>
+</div>
+<p class="visually-hidden" id="comment-status" role="status"></p>
 </body>
 </html>

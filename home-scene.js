@@ -1012,7 +1012,7 @@ function createExpoScene(canvas, {venueLabel}) {
         const x = (xCell + column) * dotSpacing;
         const z = (zCell + row) * dotSpacing;
         const distance = Math.hypot(x - dotOrigin.x, z - dotOrigin.z);
-        const radius = .18 * (1 - THREE.MathUtils.smoothstep(distance, .48, 3.4));
+        const radius = .09 * (1 - THREE.MathUtils.smoothstep(distance, .48, 3.4));
         dotTransform.position.set(x, .052, z);
         dotTransform.scale.set(radius, 1, radius);
         dotTransform.updateMatrix();

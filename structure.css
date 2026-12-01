@@ -183,6 +183,7 @@
 .section-number { color: var(--muted); margin-inline: .4rem .55rem; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .section-details p { padding: 0 .85rem .75rem 2.75rem; margin: 0; color: #c6ceda; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .section-headline strong { display: block; color: var(--muted); font-size: .76rem; }
+.section-interface { white-space: pre-wrap; }
 .materials-tag {
   margin-left: .55rem;
   color: var(--accent);

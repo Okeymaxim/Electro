@@ -2,6 +2,7 @@
 
 const experience = document.getElementById("experience");
 const stage = document.getElementById("stage");
+const followup = document.getElementById("home-followup");
 const canvas = document.getElementById("world-canvas");
 const chapterIds = ["start", "visit", "pavilion"];
 const chapterStops = [0, .56, 1];
@@ -33,14 +34,20 @@ let drag = null;
 let skipCanvasClick = false;
 let keyboardBooth = 0;
 
-const visible = () => onScreen && !document.hidden;
-const travel = () => Math.max(1, experience.offsetHeight - stage.offsetHeight);
+const visible = () => onScreen && !stage.inert && !document.hidden;
+const travel = () => Math.max(1,
+  followup.getBoundingClientRect().top - experience.getBoundingClientRect().top - stage.offsetHeight);
 function progress() {
   return clamp(-experience.getBoundingClientRect().top / travel());
 }
 
 function update() {
   pendingFrame = false;
+  const covered = followup.getBoundingClientRect().top <= 0;
+  if (stage.inert !== covered) {
+    stage.inert = covered;
+    setMotion();
+  }
   const raw = progress();
   const reading = raw < .28 ? 0 : raw < .79 ? 1 : 2;
   const exterior = Math.min(1, raw / .56);

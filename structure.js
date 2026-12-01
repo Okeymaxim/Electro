@@ -22,7 +22,7 @@ const imageTypes = new Map([
 const maxImageBytes = 15 * 1024 * 1024;
 const uploadsByDraft = new WeakMap();
 const pageDefaults = new Map(pagesIn(initialStructure).map((item) => [item.id, item]));
-let structure = structuredClone(initialStructure).map(addWarmupSections);
+let structure = structuredClone(initialStructure);
 let view = "structure";
 let selected = null;
 let draft = null;
@@ -56,6 +56,7 @@ function hasText(value) {
 function validSection(part, legacy) {
   return part && hasText(part.title) && hasText(part.description) &&
     (legacy || (hasText(part.headline) && sectionTypes.has(part.type))) &&
+    (part.interfaceNotes === undefined || typeof part.interfaceNotes === "string") &&
     (part.aiComment === undefined || typeof part.aiComment === "string") &&
     (part.screenshots === undefined || (Array.isArray(part.screenshots) &&
       part.screenshots.every((image) => image && hasText(image.name) && typeof image.data === "string" &&
@@ -78,19 +79,71 @@ function pagesIn(pages) {
   return pages.flatMap((item) => [item, ...item.children]);
 }
 
-function addWarmupSections(item) {
-  const addition = warmupAdditions.get(item.id);
-  if (addition && !item.sections.some((part) => part.title === addition.part.title)) {
-    const source = pageDefaults.get(item.id).sections.find((part) => part.title === addition.after);
-    const anchor = item.sections.findIndex((part) => part.title === source.title || part.description === source.description);
-    item.sections.splice(anchor === -1 ? item.sections.length : anchor + 1, 0, {...addition.part});
+function copyFingerprint(value) {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+  return (hash >>> 0).toString(36);
+}
+
+function refreshPageCopy(item, prior = priorStructureCopy[item.id]) {
+  const defaults = pageDefaults.get(item.id);
+  if (!defaults || !prior) return;
+  if (copyFingerprint(item.purpose) === prior.purpose ||
+      (item.id === "home" && item.purpose === "Точка входа в основные сценарии выставки. Секции главной можно добавить в редакторе страницы.")) {
+    item.purpose = defaults.purpose;
   }
-  return item;
+  const knownSections = new Map();
+  for (const part of defaults.sections) {
+    const previous = Object.hasOwn(prior.sections, part.title) ? prior.sections[part.title] : null;
+    const existing = item.sections.find((entry) => entry.title === part.title || (previous &&
+      (copyFingerprint(entry.description) === previous[0] || copyFingerprint(entry.headline) === previous[1])));
+    if (!existing) continue;
+    knownSections.set(part.title, existing);
+    if (!previous) continue;
+    if (copyFingerprint(existing.description) === previous[0]) existing.description = part.description;
+    if (copyFingerprint(existing.headline) === previous[1]) existing.headline = part.headline;
+    if (existing.type === previous[2]) existing.type = part.type;
+    if (previous[3] && copyFingerprint(existing.interfaceNotes ?? "") === previous[3]) {
+      existing.interfaceNotes = part.interfaceNotes;
+    }
+  }
+  const currentOrder = item.sections.map((part) => part.title).join("\n");
+  const originalVisitorOrder = ["Кому и зачем ехать", "Примеры визита под задачу", "Даты, часы и условия входа",
+    "Как провести день на выставке", "Проезд и вход", "Частые вопросы и помощь", "Переход к регистрации"].join("\n");
+  if (item.id === "visitors" && currentOrder === originalVisitorOrder) {
+    item.sections.unshift(...item.sections.splice(2, 1));
+  }
+  defaults.sections.forEach((part, index) => {
+    if (knownSections.has(part.title)) return;
+    const next = defaults.sections.slice(index + 1).find((candidate) => knownSections.has(candidate.title));
+    const copy = structuredClone(part);
+    item.sections.splice(next ? item.sections.indexOf(knownSections.get(next.title)) : item.sections.length, 0, copy);
+  });
+}
+
+function refreshHomeSections(home) {
+  const sections = home.sections;
+  const program = sections.find((part) => part.title === "Программа и экспоненты");
+  if (program && !sections.some((part) => part.title === "Программа")) program.title = "Программа";
+  const priorOrder = ["Hero", "Для кого", "Схема павильона", "Тематика выставки", "Программа",
+    "Посещение и участие", "Место проведения", "Подвал"];
+  if (sections.length === priorOrder.length && sections.every((part, index) => part.title === priorOrder[index])) {
+    [sections[5], sections[6]] = [sections[6], sections[5]];
+  }
+  const prior = priorStructureCopy.home;
+  refreshPageCopy(home, {
+    ...prior,
+    sections: {
+      ...prior.sections,
+      "Программа": ["rd5ys6", "xjgb48", "standard", "sv8hhx"],
+      "Место проведения": ["h5mee4", "6nu9ea", "standard", "1as8tvg"],
+    },
+  });
 }
 
 function migratePage(item, nested = false) {
   const defaults = pageDefaults.get(item.id);
-  return addWarmupSections({
+  return {
     ...item,
     type: defaults?.type ?? (nested ? "detail" : "section"),
     sections: item.sections.map((part) => {
@@ -98,7 +151,21 @@ function migratePage(item, nested = false) {
       return {...part, headline: original?.headline ?? part.title, type: original?.type ?? "standard"};
     }),
     children: item.children.map((child) => migratePage(child, true)),
-  });
+  };
+}
+
+function addDefaultInterfaceNotes(item) {
+  const defaults = pageDefaults.get(item.id)?.sections ?? [];
+  return {
+    ...item,
+    sections: item.sections.map((part) => {
+      if (part.interfaceNotes !== undefined) return part;
+      const original = defaults.find((entry) => entry.title === part.title) ??
+        defaults.find((entry) => entry.headline === part.headline);
+      return original ? {...part, interfaceNotes: original.interfaceNotes} : part;
+    }),
+    children: item.children.map(addDefaultInterfaceNotes),
+  };
 }
 
 function readStructure(source) {
@@ -118,15 +185,23 @@ function readStructure(source) {
   }
   const ids = pagesIn(pages).map((item) => item.id);
   if (new Set(ids).size !== ids.length) throw new Error("Повторяющиеся идентификаторы");
-  if (data.homeSectionsRevision !== 1) {
-    const home = pages.find((item) => item.id === "home");
-    for (const part of homeSections) {
-      if (!home.sections.some((existing) => existing.title === part.title || existing.headline === part.headline)) {
-        home.sections.push(structuredClone(part));
+  if (data.structureRevision !== 3) {
+    pages = structuredClone(pages);
+    const homeIndex = pages.findIndex((item) => item.id === "home");
+    refreshHomeSections(pages[homeIndex]);
+    if (!ids.includes("about")) pages.splice(homeIndex + 1, 0, structuredClone(pageDefaults.get("about")));
+    if (data.structureRevision !== 2) {
+      pagesIn(pages).filter((item) => item.id !== "home").forEach((item) => refreshPageCopy(item));
+      const admin = pages.find((item) => item.id === "admin");
+      if (admin) {
+        const existingIds = new Set(ids);
+        for (const child of pageDefaults.get("admin").children) {
+          if (!existingIds.has(child.id)) admin.children.push(structuredClone(child));
+        }
       }
     }
   }
-  return pages;
+  return pages.map(addDefaultInterfaceNotes);
 }
 
 function serialize(spacing = 0) {
@@ -134,7 +209,7 @@ function serialize(spacing = 0) {
 }
 
 function structureSnapshot() {
-  return {format: structureFormat, homeSectionsRevision: 1, pages: structure};
+  return {format: structureFormat, structureRevision: 3, pages: structure};
 }
 
 function openDatabase() {
@@ -444,6 +519,11 @@ function renderDetails(item) {
       const heading = element("p", "section-headline");
       heading.append(element("strong", "", "Заголовок на сайте"), document.createTextNode(part.headline));
       details.append(summary, heading, element("p", "", part.description));
+      if (hasText(part.interfaceNotes)) {
+        const notes = element("p", "section-headline section-interface");
+        notes.append(element("strong", "", "Интерфейс"), document.createTextNode(part.interfaceNotes));
+        details.append(notes);
+      }
       details.append(sectionMaterials(item, part, index));
       row.append(details);
       list.append(row);
@@ -639,6 +719,8 @@ function editSection(part, index, single = false) {
     typeField,
     field("Что показать и какую задачу решаем", "section-description-" + index, part.description,
       (value) => {part.description = value;}, "textarea"),
+    field("Интерфейс", "section-interface-" + index, part.interfaceNotes ?? "",
+      (value) => {part.interfaceNotes = value.trim();}, "textarea", false),
     field("Комментарий для ИИ", "section-comment-" + index, part.aiComment ?? "", (value) => {
       if (value) part.aiComment = value;
       else delete part.aiComment;
